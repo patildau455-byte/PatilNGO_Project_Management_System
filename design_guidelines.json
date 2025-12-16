@@ -1,0 +1,198 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "PatilNGO",
+      "archetype": "Organic & Earthy",
+      "tone": "Trustworthy, Human, Hopeful, Transparent",
+      "logo_style": "Text-based 'PatilNGO' in DM Serif Display with a subtle Lucide 'Leaf' icon"
+    },
+    "typography": {
+      "headings": {
+        "family": "DM Serif Display, serif",
+        "usage": "All H1-H3 headings. Use tracking-tight.",
+        "import": "@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap');"
+      },
+      "body": {
+        "family": "Manrope, sans-serif",
+        "usage": "All body text, UI elements, buttons."
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Deep Moss Green",
+          "hsl": "166 46% 27%",
+          "hex": "#256550",
+          "usage": "Primary buttons, active states, strong borders"
+        },
+        "secondary": {
+          "name": "Warm Terracotta",
+          "hsl": "17 54% 64%",
+          "hex": "#D48C70",
+          "usage": "Secondary buttons, highlights, illustrations"
+        },
+        "accent": {
+          "name": "Sunny Yellow",
+          "hsl": "45 86% 62%",
+          "hex": "#F2C94C",
+          "usage": "Donate buttons, critical alerts, high-impact CTAs"
+        },
+        "background": {
+          "name": "Warm Cream",
+          "hsl": "40 20% 98%",
+          "hex": "#FDFBF7",
+          "usage": "Main page background"
+        },
+        "foreground": {
+          "name": "Dark Charcoal",
+          "hsl": "160 6% 10%",
+          "hex": "#181B1A",
+          "usage": "Main text"
+        },
+        "muted": {
+          "name": "Stone Grey",
+          "hsl": "40 10% 94%",
+          "hex": "#F2F0ED",
+          "usage": "Card backgrounds, secondary sections"
+        }
+      },
+      "css_variables_update": {
+        "file": "/app/frontend/src/index.css",
+        "instructions": "Replace root variables with these HSL values. Ensure dark mode variables are also adjusted to deep forest tones (e.g., background: 166 40% 10%)."
+      }
+    },
+    "spacing": {
+      "scale": "Generous. Use p-8, p-12, p-16 for sections. p-6 for card internals.",
+      "grid_gap": "gap-8 for public pages, gap-4 for admin dashboard."
+    },
+    "visual_enhancers": {
+      "radius": "0.75rem (Rounded-xl) for a friendly, organic feel.",
+      "shadows": "Soft, diffuse shadows: shadow-[0_8px_30px_rgb(0,0,0,0.04)].",
+      "textures": "Use a subtle noise texture overlay on the hero section if possible."
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "installation": "npm install lucide-react",
+      "key_icons": ["Leaf", "Heart", "Users", "TrendingUp", "Calendar", "MapPin", "ArrowRight", "Menu", "X", "Check", "Search", "Filter"]
+    },
+    "images": {
+      "hero_main": {
+        "url": "https://images.unsplash.com/photo-1759143103540-78298031a86a?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Joyful children in a classroom in Nepal",
+        "usage": "Home Page Hero Section - Full width or Split"
+      },
+      "project_education": {
+        "url": "https://images.unsplash.com/photo-1759143101324-d375443f1955?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Children in school uniforms",
+        "usage": "Project Card: Rural Education Initiative"
+      },
+      "project_volunteers": {
+        "url": "https://images.unsplash.com/photo-1560220604-1985ebfe28b1?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Group of happy volunteers",
+        "usage": "Project Card: Community Volunteer Program"
+      },
+      "project_medical": {
+        "url": "https://images.unsplash.com/photo-1643215847836-44de0c0a1bee?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Medical camp tent",
+        "usage": "Project Card: Mobile Health Camp"
+      },
+      "impact_bg": {
+        "url": "https://images.unsplash.com/photo-1561910775-891020e392e7?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Team outdoors",
+        "usage": "Background for 'Our Impact' section with overlay"
+      }
+    }
+  },
+  "components": {
+    "shadcn_installation": [
+      "npx shadcn@latest add button card input label select textarea dialog table badge avatar dropdown-menu sheet separator progress"
+    ],
+    "custom_components": [
+      {
+        "name": "ProjectCard",
+        "type": "Public",
+        "style": "Cardless or Soft Card. Large image aspect-video. Title in Serif. 'Learn More' button is a text link with arrow.",
+        "props": ["title", "description", "image", "status", "raised", "goal"]
+      },
+      {
+        "name": "ImpactMetric",
+        "type": "Public",
+        "style": "Big Number (Display Font) + Label. Minimalist.",
+        "props": ["value", "label", "icon"]
+      },
+      {
+        "name": "AdminSidebar",
+        "type": "Admin",
+        "style": "Fixed left. Dark Moss Green background. White text.",
+        "items": ["Dashboard", "Projects", "Donations", "Settings"]
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "path": "/",
+      "sections": [
+        {
+          "name": "Hero",
+          "content": "Headline: 'Empowering Communities, One Project at a Time'. Subhead: 'Join PatilNGO in creating sustainable change.' CTA: 'View Projects' (Primary), 'Donate' (Accent). Image: hero_main."
+        },
+        {
+          "name": "Impact Metrics",
+          "content": "3-col grid. Metrics: '10k+ Lives Touched', '500+ Volunteers', '$2M+ Raised'. Background: Muted Stone Grey."
+        },
+        {
+          "name": "Projects Grid",
+          "content": "Filter tabs: 'All', 'Ongoing', 'Upcoming', 'Completed'. Grid of ProjectCards. Use 'Tetris' grid logic if possible (featured project larger)."
+        }
+      ]
+    },
+    "project_detail": {
+      "path": "/projects/:id",
+      "layout": "Split layout. Left: Sticky Project Info (Title, Status Badge, Progress Bar, Donate Button). Right: Scrollable Content (Description, Gallery, Updates).",
+      "features": ["Progress Bar for funding", "Gallery Grid"]
+    },
+    "admin_login": {
+      "path": "/admin/login",
+      "layout": "Centered Card on Split Background (Left: Image, Right: Form).",
+      "fields": ["Email", "Password"]
+    },
+    "admin_dashboard": {
+      "path": "/admin/dashboard",
+      "layout": "Sidebar Layout.",
+      "sections": [
+        {
+          "name": "Stats Row",
+          "content": "Total Projects, Total Donations, Active Volunteers."
+        },
+        {
+          "name": "Projects Table",
+          "content": "Shadcn Table. Columns: Image, Title, Status, Location, Actions (Edit, Delete). Header has 'Add Project' button."
+        }
+      ]
+    },
+    "admin_project_form": {
+      "path": "/admin/projects/new",
+      "layout": "Drawer or Separate Page.",
+      "fields": ["Title", "Description", "Status (Select)", "Goal Amount", "Location", "Image Upload (File Input)"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "step_1": "Install dependencies: lucide-react, shadcn components.",
+    "step_2": "Update /app/frontend/src/index.css with the provided HSL palette. CRITICAL: Do not skip this.",
+    "step_3": "Create the layout wrapper (Navbar + Footer) for public pages.",
+    "step_4": "Implement the Admin Layout (Sidebar) separately.",
+    "step_5": "Build the Home Page using the 'Tetris' grid principle for projects.",
+    "step_6": "Implement the Admin Dashboard with the 'Control Room' density.",
+    "step_7": "Ensure all images use the provided Unsplash URLs. Do not use placeholders.",
+    "step_8": "Add data-testid to all interactive elements (buttons, inputs, links)."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds. Use solid colors or subtle textures.",
+    "Ensure text contrast is WCAG AA compliant.",
+    "Use 'Manrope' for all UI text and 'DM Serif Display' for headings.",
+    "Buttons should have rounded-full (pill) shape for Public pages, rounded-md for Admin.",
+    "Animations: Add hover:scale-105 to project cards. Add fade-in on page load."
+  ]
+}

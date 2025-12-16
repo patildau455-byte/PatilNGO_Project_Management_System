@@ -1,0 +1,78 @@
+{
+  "timestamp": "2025-12-16T03:58:12.042794",
+  "total_tests": 14,
+  "passed_tests": 13,
+  "success_rate": 92.85714285714286,
+  "test_details": [
+    {
+      "test": "API Root",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Admin Login",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Invalid Login",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Current User",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Unauthorized Admin Access",
+      "success": false,
+      "details": "Expected 401, got 403 - {'detail': 'Not authenticated'}"
+    },
+    {
+      "test": "Get All Projects",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Ongoing Projects",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Completed Projects",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Upcoming Projects",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Impact Stats",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Stats Fields Validation",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Nonexistent Project",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Create Project (JSON test)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Create Project Format Validation",
+      "success": true,
+      "details": "Correctly rejects JSON for form endpoint"
+    }
+  ]
+}
